@@ -6,7 +6,7 @@ package testgit;
 public class Main {
     public static void main(String[] args) {
         System.out.println("A : TURLURE Guillaume");
-        System.out.println("B : a completer");
+        System.out.println("B : VALENTIN Nathan");
         System.out.println("C : a completer");
     }
 }

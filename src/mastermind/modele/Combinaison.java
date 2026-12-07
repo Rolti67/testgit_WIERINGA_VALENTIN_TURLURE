@@ -10,4 +10,24 @@ package mastermind.modele;
  */
 public class Combinaison {
     public static final String COULEURS = "RBVJOM";
+        public static String normaliser(String saisie) {
+        if (saisie == null) {
+            return "";
+        }
+        return saisie.replace(" ", "").toUpperCase();
+        }
+        
+        public static boolean estValide(String saisie) {
+        String s = normaliser(saisie);
+        if (s.length() != 4) {
+            return false;
+        }
+        for (int i = 0; i < 4; i++) {
+            if (COULEURS.indexOf(s.charAt(i)) == -1) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
 }

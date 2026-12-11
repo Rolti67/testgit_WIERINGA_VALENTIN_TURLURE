@@ -8,15 +8,21 @@ package mastermind.modele;
  *
  * @author renau
  */
-public class Resultats {
-     private final int bienPlaces, malPlaces;
+public class Resultat {
+    private final int bienPlaces;
+    private final int malPlaces;
 
-    public Resultats(int bienPlaces, int malPlaces) {
+    public Resultat(int bienPlaces, int malPlaces) {
         this.bienPlaces = bienPlaces;
         this.malPlaces = malPlaces;
     }
 
-    public int getBienPlaces() { return bienPlaces; }
-    public int getMalPlaces() { return malPlaces; }
+    public int getBienPlaces() {
+        return bienPlaces;
+    }
+
+    public int getMalPlaces() {
+        return malPlaces;
+    }
     
 }

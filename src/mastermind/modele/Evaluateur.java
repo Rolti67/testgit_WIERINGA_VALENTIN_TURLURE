@@ -9,23 +9,29 @@ package mastermind.modele;
  * @author renau
  */
 public class Evaluateur {
-     public static Resultats evaluer(Combinaison secret, Combinaison proposition) {
-        int bp = 0, mp = 0;
-        int[] resteS = new int[6], resteP = new int[6];
+    public static Resultat evaluer(Combinaison secret, Combinaison proposition) {
+        int bienPlaces = 0;
+        int malPlaces = 0;
+        int[] resteSecret = new int[6];
+        int[] resteProposition = new int[6];
 
+       
         for (int i = 0; i < 4; i++) {
-            String s = secret.couleurA(i), p = proposition.couleurA(i);
-            if (s.equals(p)) {
-                bp++;
+            String lettreSecret = secret.couleurA(i);
+            String lettreProposition = proposition.couleurA(i);
+            if (lettreSecret.equals(lettreProposition)) {
+                bienPlaces++;
             } else {
-                resteS[Combinaison.COULEURS.indexOf(s)]++;
-                resteP[Combinaison.COULEURS.indexOf(p)]++;
+                resteSecret[Combinaison.COULEURS.indexOf(lettreSecret)]++;
+                resteProposition[Combinaison.COULEURS.indexOf(lettreProposition)]++;
             }
         }
-        for (int c = 0; c < 6; c++) {
-            mp += Math.min(resteS[c], resteP[c]);
+
+        for (int couleur = 0; couleur < 6; couleur++) {
+            malPlaces += Math.min(resteSecret[couleur], resteProposition[couleur]);
         }
-        return new Resultats(bp, mp);
+
+        return new Resultat(bienPlaces, malPlaces);
     }
     
 }

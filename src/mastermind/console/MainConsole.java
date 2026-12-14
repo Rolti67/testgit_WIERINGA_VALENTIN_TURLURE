@@ -40,7 +40,7 @@ public class MainConsole {
         String[] codes = {"JJOO", "RRRR", "BRRR"};
         for (String code : codes) {
             Combinaison proposition = new Combinaison(code);
-            Resultats resultat = Evaluateur.evaluer(secret, proposition);
+            Resultat resultat = Evaluateur.evaluer(secret, proposition);
             essais.add(new Essai(proposition, resultat));
         }
 

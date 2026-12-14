@@ -26,7 +26,9 @@ public class FenetreJeu extends javax.swing.JFrame {
     public FenetreJeu(boolean d) {
         demonstration = d;
         initComponents();
+        
         construireComposants();
+        nouvellePartie();
     }
 
     private Partie partie;
@@ -184,6 +186,7 @@ public class FenetreJeu extends javax.swing.JFrame {
         btnValider.addActionListener(this::btnValiderActionPerformed);
 
         btnRejouer.setText("Rejouer");
+        btnRejouer.addActionListener(this::btnRejouerActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -242,12 +245,16 @@ public class FenetreJeu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRetirerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirerActionPerformed
-        // TODO add your handling code here:
+        retirer();
     }//GEN-LAST:event_btnRetirerActionPerformed
 
     private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
-        // TODO add your handling code here:
+        valider();
     }//GEN-LAST:event_btnValiderActionPerformed
+
+    private void btnRejouerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRejouerActionPerformed
+        nouvellePartie();
+    }//GEN-LAST:event_btnRejouerActionPerformed
 
     /**
      * @param args the command line arguments

@@ -10,13 +10,13 @@ package mastermind.modele;
  */
 public class Essai {
     private final Combinaison proposition;
-    private final Resultats resultat;
+    private final Resultat resultat;
 
-    public Essai(Combinaison proposition, Resultats resultat) {
+    public Essai(Combinaison proposition, Resultat resultat) {
         this.proposition = proposition;
         this.resultat = resultat;
     }
 
     public Combinaison getProposition() { return proposition; }
-    public Resultats getResultat() { return resultat; }
+    public Resultat getResultat() { return resultat; }
 }
